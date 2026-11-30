@@ -1,0 +1,116 @@
+{
+  "python": [
+    {
+      "id": 1,
+      "code": "def sum_to_n(n):\n    total = 0\n    for i in range(1, n):\n        total += i\n    return total\n\nprint(sum_to_n(5))",
+      "buggyLine": 3,
+      "explain": "range(1, n) не включает само n — последнее число не попадёт в сумму. Нужно range(1, n + 1)."
+    },
+    {
+      "id": 2,
+      "code": "items = [\"a\", \"b\", \"c\"]\nfor i in range(len(items) + 1):\n    print(items[i])",
+      "buggyLine": 2,
+      "explain": "range(len(items) + 1) выходит за последний индекс — будет IndexError. Нужно range(len(items))."
+    },
+    {
+      "id": 3,
+      "code": "def square(x):\n    result = x * x\n\nprint(square(4))",
+      "buggyLine": 2,
+      "explain": "Функция ничего не возвращает — нет return. square(4) вернёт None вместо 16."
+    },
+    {
+      "id": 4,
+      "code": "total = 0\nnumbers = [1, 2, 3, 4]\nfor n in numbers:\n    total = n\n\nprint(total)",
+      "buggyLine": 4,
+      "explain": "total = n каждый раз перезаписывает значение, а не накапливает. Нужно total += n."
+    },
+    {
+      "id": 5,
+      "code": "def add_item(item, cart=[]):\n    cart.append(item)\n    return cart\n\nprint(add_item(\"apple\"))\nprint(add_item(\"banana\"))",
+      "buggyLine": 1,
+      "explain": "Изменяемый объект по умолчанию (cart=[]) создаётся один раз и переиспользуется между вызовами. Второй вызов покажет и apple, и banana."
+    },
+    {
+      "id": 6,
+      "code": "nums = [3, 7, 2, 9, 4]\nprint(\"Последний:\", nums[len(nums)])",
+      "buggyLine": 2,
+      "explain": "Индексы идут от 0 до len-1. nums[len(nums)] выйдет за границы — нужно nums[len(nums) - 1] или nums[-1]."
+    }
+  ],
+  "java": [
+    {
+      "id": 1,
+      "code": "int[] nums = {3, 7, 2, 9, 4};\nint sum = 0;\nfor (int i = 0; i <= nums.length; i++) {\n    sum += nums[i];\n}\nSystem.out.println(sum);",
+      "buggyLine": 3,
+      "explain": "Условие i <= nums.length пропускает i, равный длине массива — ArrayIndexOutOfBoundsException. Нужно i < nums.length."
+    },
+    {
+      "id": 2,
+      "code": "boolean isActive = false;\nif (isActive = true) {\n    System.out.println(\"Активен\");\n} else {\n    System.out.println(\"Не активен\");\n}",
+      "buggyLine": 2,
+      "explain": "Одно \"=\" — это присваивание, а не сравнение. isActive = true всегда истинно, поэтому else никогда не выполнится. Нужно ==."
+    },
+    {
+      "id": 3,
+      "code": "String a = new String(\"hi\");\nString b = \"hi\";\nif (a == b) {\n    System.out.println(\"Равны\");\n} else {\n    System.out.println(\"Не равны\");\n}",
+      "buggyLine": 3,
+      "explain": "== сравнивает ссылки на объекты, а не содержимое строк. Нужно a.equals(b)."
+    },
+    {
+      "id": 4,
+      "code": "int a = 7, b = 2;\ndouble result = a / b;\nSystem.out.println(result);",
+      "buggyLine": 2,
+      "explain": "a / b — это целочисленное деление (3), и только потом результат превращается в double (3.0). Нужно (double) a / b, чтобы получить 3.5."
+    },
+    {
+      "id": 5,
+      "code": "int[] nums = {10, 20, 30};\nSystem.out.println(\"Последний: \" + nums[nums.length]);",
+      "buggyLine": 2,
+      "explain": "Последний индекс массива — nums.length - 1, а не nums.length. Иначе ArrayIndexOutOfBoundsException."
+    },
+    {
+      "id": 6,
+      "code": "ArrayList<Integer> list = new ArrayList<>();\nlist.add(1);\nlist.add(2);\nlist.add(3);\nfor (int i = 0; i < list.length; i++) {\n    System.out.println(list.get(i));\n}",
+      "buggyLine": 5,
+      "explain": "У ArrayList нет поля length — это для массивов. Для коллекций нужен метод list.size()."
+    }
+  ],
+  "cpp": [
+    {
+      "id": 1,
+      "code": "int nums[] = {3, 7, 2, 9, 4};\nint sum = 0;\nfor (int i = 0; i <= 5; i++) {\n    sum += nums[i];\n}\ncout << sum;",
+      "buggyLine": 3,
+      "explain": "Индексы массива из 5 элементов — от 0 до 4. i <= 5 выйдет за границы массива. Нужно i < 5."
+    },
+    {
+      "id": 2,
+      "code": "int age = 20;\nif (age = 18) {\n    cout << \"Совершеннолетний\";\n} else {\n    cout << \"Нет\";\n}",
+      "buggyLine": 2,
+      "explain": "Одно \"=\" присваивает 18 переменной age и это выражение истинно — else никогда не сработает. Нужно ==."
+    },
+    {
+      "id": 3,
+      "code": "int total;\nfor (int i = 1; i <= 5; i++) {\n    total += i;\n}\ncout << total;",
+      "buggyLine": 1,
+      "explain": "Переменная total не инициализирована — в ней случайный мусор из памяти. Нужно int total = 0;"
+    },
+    {
+      "id": 4,
+      "code": "int a = 7, b = 2;\ndouble result = a / b;\ncout << result;",
+      "buggyLine": 2,
+      "explain": "a / b считается как целочисленное деление (3) ещё до записи в double. Нужно (double)a / b, чтобы получить 3.5."
+    },
+    {
+      "id": 5,
+      "code": "void increment(int x) {\n    x = x + 1;\n}\n\nint main() {\n    int n = 5;\n    increment(n);\n    cout << n;\n}",
+      "buggyLine": 1,
+      "explain": "x передаётся по значению — функция меняет только свою копию, n снаружи не изменится. Нужна ссылка: void increment(int& x)."
+    },
+    {
+      "id": 6,
+      "code": "int arr[] = {1, 2, 3};\ncout << arr[3];",
+      "buggyLine": 2,
+      "explain": "В массиве из 3 элементов индексы 0, 1, 2. arr[3] — выход за границы. Нужно arr[2]."
+    }
+  ]
+}
