@@ -5,8 +5,29 @@ services:
     rootDir: backend
     buildCommand: pip install -r requirements.txt
     startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
     envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
       - key: GEMINI_API_KEY
+        sync: false
+      # Постоянная БД (например, бесплатный Postgres на neon.tech). Без неё SQLite на диске Render
+      # стирается при каждом деплое/перезапуске — вместе с аккаунтами и заметками.
+      - key: DATABASE_URL
+        sync: false
+      # Без постоянного секрета все пользователи разлогиниваются при каждом перезапуске
+      - key: JWT_SECRET
+        generateValue: true
+      # Фронт на Vercel проксирует /api → сюда, кука ставится на домен фронта по HTTPS
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: COOKIE_SAMESITE
+        value: lax
+      # За прокси Vercel/Render — реальный IP клиента берём из X-Forwarded-For (для rate-limit)
+      - key: TRUST_PROXY
+        value: "true"
+      # Адрес фронтенда для ссылки в письме подтверждения, например https://freeteach.vercel.app
+      - key: FRONTEND_URL
         sync: false
       - key: ALLOWED_ORIGINS
         sync: false

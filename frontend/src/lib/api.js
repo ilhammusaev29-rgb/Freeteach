@@ -12,13 +12,27 @@ async function request(method, path, body) {
       body: body !== undefined ? JSON.stringify(body) : undefined,
     })
   } catch {
-    throw new Error('Сервер недоступен. Запущен ли бэкенд (uvicorn main:app)?')
+    throw new Error(
+      import.meta.env.DEV
+        ? 'Сервер недоступен. Запущен ли бэкенд (uvicorn main:app)?'
+        : 'Нет связи с сервером. Проверьте интернет и попробуйте ещё раз.',
+    )
   }
   const data = await res.json().catch(() => ({}))
+  // Бесплатный хостинг бэкенда засыпает без запросов и просыпается ~30–60 с —
+  // в это время прокси отвечает 502/503/504 без JSON-тела
+  if ([502, 503, 504].includes(res.status) && !data.detail) {
+    throw new Error('Сервер просыпается после простоя. Повторите через полминуты.')
+  }
   if (!res.ok) {
     throw new Error(data.detail || `Ошибка сервера (${res.status})`)
   }
   return data
+}
+
+/** Будит бэкенд заранее, пока пользователь читает страницу (ошибки не важны) */
+export function warmUp() {
+  fetch(`${BASE}/health`).catch(() => {})
 }
 
 const get = (path) => request('GET', path)

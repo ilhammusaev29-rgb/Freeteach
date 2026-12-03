@@ -6,7 +6,7 @@ from pydantic import BaseModel, EmailStr, Field
 from sqlalchemy.orm import Session
 
 import config
-from auth import clear_session_cookie, get_current_user, hash_password, set_session_cookie, verify_password
+from auth import DUMMY_HASH, clear_session_cookie, get_current_user, hash_password, set_session_cookie, verify_password
 from db import get_db
 from models import User
 from services.mailer import send_verification_email
@@ -65,7 +65,8 @@ def register(req: RegisterRequest, response: Response, background: BackgroundTas
 @router.post("/login", response_model=UserOut, dependencies=[Depends(RateLimiter(config.RATE_LIMIT_AUTH))])
 def login(req: LoginRequest, response: Response, db: Session = Depends(get_db)):
     user = db.query(User).filter(User.email == req.email.lower()).first()
-    if not user or not verify_password(req.password, user.password_hash):
+    password_ok = verify_password(req.password, user.password_hash if user else DUMMY_HASH)
+    if not user or not password_ok:
         raise HTTPException(status_code=401, detail="Неверный email или пароль")
     set_session_cookie(response, user.id)
     return user
