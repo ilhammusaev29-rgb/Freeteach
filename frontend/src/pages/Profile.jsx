@@ -82,6 +82,10 @@ function NoteForm({ initial, onSave, onCancel, saving }) {
 }
 
 /** Подтверждение почты — одной строкой под адресом, без плашки. */
+// Подтверждение почты временно скрыто: бесплатный Render блокирует SMTP, а Brevo ещё не подключён
+// (нужен BREVO_API_KEY в Render, см. README). Бэкенд готов — чтобы включить, поставьте true.
+const EMAIL_VERIFICATION = false
+
 function VerifyLine() {
   const { user, setUser } = useAuth()
   const [state, setState] = useState('idle') // idle · sending · sent · error
@@ -298,9 +302,11 @@ export default function Profile() {
             <h1 className="t-h2 truncate">{name}</h1>
             <p className="flex items-center gap-1.5 text-sm text-slate-500">
               {user.email}
-              {user.email_verified && <Icon name="check" className="h-3.5 w-3.5 text-success" strokeWidth={3} />}
+              {EMAIL_VERIFICATION && user.email_verified && (
+                <Icon name="check" className="h-3.5 w-3.5 text-success" strokeWidth={3} />
+              )}
             </p>
-            <VerifyLine />
+            {EMAIL_VERIFICATION && <VerifyLine />}
           </div>
         </div>
         <button type="button" onClick={logout} className="shrink-0 text-sm text-slate-500 hover:text-slate-100">
