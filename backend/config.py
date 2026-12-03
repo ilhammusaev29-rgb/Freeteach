@@ -91,6 +91,11 @@ SMTP_PASSWORD = os.getenv("SMTP_PASSWORD", "")
 if SMTP_HOST == "smtp.gmail.com":
     # Google показывает пароль приложения группами через пробел — убираем пробелы
     SMTP_PASSWORD = SMTP_PASSWORD.replace(" ", "")
+# Brevo HTTP API (https://app.brevo.com → SMTP & API → API keys). Работает по HTTPS — в отличие от SMTP,
+# не блокируется бесплатным Render. MAIL_FROM_EMAIL — адрес отправителя, подтверждённый в Brevo (Senders).
+BREVO_API_KEY = os.getenv("BREVO_API_KEY", "").strip()
+MAIL_FROM_EMAIL = os.getenv("MAIL_FROM_EMAIL", "").strip() or os.getenv("SMTP_USER", "").strip()
+MAIL_FROM_NAME = os.getenv("MAIL_FROM_NAME", "FreeTeach")
 # Gmail всё равно подставляет адрес аккаунта — поэтому по умолчанию отправитель = SMTP_USER
 SMTP_FROM = os.getenv("SMTP_FROM", "") or (
     f"FreeTeach <{SMTP_USER}>" if SMTP_USER else "FreeTeach <noreply@freeteach.local>"
