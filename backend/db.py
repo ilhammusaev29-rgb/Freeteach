@@ -10,6 +10,8 @@ config.DATA_DIR.mkdir(parents=True, exist_ok=True)
 engine = create_engine(
     config.DATABASE_URL,
     connect_args={"check_same_thread": False} if config.DATABASE_URL.startswith("sqlite") else {},
+    # облачный Postgres (Neon и т.п.) закрывает простаивающие соединения — проверяем перед выдачей
+    pool_pre_ping=True,
 )
 SessionLocal = sessionmaker(bind=engine, autoflush=False, autocommit=False)
 

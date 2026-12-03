@@ -86,7 +86,11 @@ npm run dev
   (`https://freeteach-api.onrender.com`) — так сессионная кука остаётся на домене фронта и не
   блокируется браузерами как сторонняя. `VITE_API_URL` задавать не нужно; если адрес бэкенда другой —
   поправьте его в `frontend/vercel.json`. SPA-роутинг настроен там же.
-- **Бэкенд → Render** (`render.yaml` в корне) **или Railway** (`backend/Procfile`). Задайте `GEMINI_API_KEY` и `ALLOWED_ORIGINS=https://<ваш-фронт>.vercel.app`.
+- **Бэкенд → Render** (`render.yaml` в корне) **или Railway** (`backend/Procfile`). Задайте `GEMINI_API_KEY`,
+  `FRONTEND_URL=https://<ваш-фронт>.vercel.app` и `DATABASE_URL` — постоянный Postgres (например, бесплатный
+  на [neon.tech](https://neon.tech); строка `postgres://…` подходит как есть). Без `DATABASE_URL` используется
+  SQLite, а диск бесплатного Render временный — аккаунты и заметки пропадут при перезапуске.
+  `JWT_SECRET`, `COOKIE_SECURE` и `TRUST_PROXY` `render.yaml` выставляет сам.
 
 ## Структура
 

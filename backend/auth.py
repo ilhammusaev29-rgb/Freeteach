@@ -14,13 +14,25 @@ COOKIE_NAME = "freeteach_session"
 JWT_ALG = "HS256"
 
 
+def _pw_bytes(password: str) -> bytes:
+    # bcrypt учитывает только первые 72 байта, а bcrypt>=5 на более длинном пароле падает
+    # с ValueError (→ 500 при регистрации; 37 кириллических символов = 74 байта).
+    # Обрезаем явно и одинаково при хэшировании и проверке.
+    return password.encode("utf-8")[:72]
+
+
 def hash_password(password: str) -> str:
-    return bcrypt.hashpw(password.encode("utf-8"), bcrypt.gensalt()).decode("ascii")
+    return bcrypt.hashpw(_pw_bytes(password), bcrypt.gensalt()).decode("ascii")
+
+
+# Хэш-пустышка: при входе с несуществующим email всё равно делаем bcrypt-проверку,
+# чтобы время ответа не выдавало, зарегистрирован ли адрес.
+DUMMY_HASH = bcrypt.hashpw(b"freeteach-dummy-password", bcrypt.gensalt()).decode("ascii")
 
 
 def verify_password(password: str, password_hash: str) -> bool:
     try:
-        return bcrypt.checkpw(password.encode("utf-8"), password_hash.encode("utf-8"))
+        return bcrypt.checkpw(_pw_bytes(password), password_hash.encode("utf-8"))
     except ValueError:
         return False
 

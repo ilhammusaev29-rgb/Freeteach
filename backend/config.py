@@ -62,7 +62,12 @@ TRUST_PROXY = _bool("TRUST_PROXY", "false")
 
 # --- Аккаунты и сессии ---
 DATA_DIR = BASE_DIR / "data"
-DATABASE_URL = os.getenv("DATABASE_URL", f"sqlite:///{DATA_DIR / 'freeteach.db'}")
+DATABASE_URL = os.getenv("DATABASE_URL", "").strip() or f"sqlite:///{DATA_DIR / 'freeteach.db'}"
+# Neon / Render / Supabase выдают postgres:// или postgresql:// — SQLAlchemy нужен явный драйвер psycopg 3
+for _prefix in ("postgres://", "postgresql://"):
+    if DATABASE_URL.startswith(_prefix):
+        DATABASE_URL = "postgresql+psycopg://" + DATABASE_URL[len(_prefix):]
+        break
 # Если секрет не задан в .env — генерируем случайный на время работы процесса.
 # Это нормально для разработки (сессии просто слетят при перезапуске), но в проде
 # JWT_SECRET обязательно нужно задать явно, иначе куки всех пользователей инвалидируются при деплое.
