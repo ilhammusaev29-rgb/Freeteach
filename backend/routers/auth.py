@@ -9,7 +9,7 @@ import config
 from auth import DUMMY_HASH, clear_session_cookie, get_current_user, hash_password, set_session_cookie, verify_password
 from db import get_db
 from models import User
-from services.mailer import send_verification_email, smtp_configured
+from services.mailer import mail_configured, send_verification_email
 from services.rate_limit import RateLimiter
 
 router = APIRouter(prefix="/auth", tags=["auth"])
@@ -109,7 +109,7 @@ def verify_email(req: VerifyEmailRequest, db: Session = Depends(get_db)):
 def resend_verification(user: User = Depends(get_current_user), db: Session = Depends(get_db)):
     if user.email_verified:
         return user
-    if not smtp_configured():
+    if not mail_configured():
         raise HTTPException(status_code=503, detail="Отправка писем на сервере пока не настроена")
     token = _issue_verification(user)
     db.commit()

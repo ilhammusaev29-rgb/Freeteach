@@ -32,8 +32,12 @@ services:
         sync: false
       - key: ALLOWED_ORIGINS
         sync: false
-      # Почта (подтверждение email) через Gmail: SMTP_USER = адрес Gmail,
-      # SMTP_PASSWORD = пароль приложения Google (myaccount.google.com/apppasswords)
+      # Почта (подтверждение email). Бесплатный Render блокирует исходящий SMTP (порты 25/465/587),
+      # поэтому письма идут через Brevo HTTP API: BREVO_API_KEY из app.brevo.com → SMTP & API → API keys.
+      # Отправитель — MAIL_FROM_EMAIL (или SMTP_USER), подтверждённый в Brevo → Senders.
+      - key: BREVO_API_KEY
+        sync: false
+      # SMTP — запасной путь для хостингов, где SMTP открыт
       - key: SMTP_HOST
         value: smtp.gmail.com
       - key: SMTP_PORT
