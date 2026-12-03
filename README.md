@@ -91,6 +91,10 @@ npm run dev
   на [neon.tech](https://neon.tech); строка `postgres://…` подходит как есть). Без `DATABASE_URL` используется
   SQLite, а диск бесплатного Render временный — аккаунты и заметки пропадут при перезапуске.
   `JWT_SECRET`, `COOKIE_SECURE` и `TRUST_PROXY` `render.yaml` выставляет сам.
+- **Почта (подтверждение email) — Gmail.** `render.yaml` задаёт `SMTP_HOST=smtp.gmail.com`, `SMTP_PORT=587`;
+  в Render добавьте `SMTP_USER` (адрес Gmail) и `SMTP_PASSWORD` — пароль приложения Google
+  ([myaccount.google.com/apppasswords](https://myaccount.google.com/apppasswords), нужна двухэтапная аутентификация;
+  пробелы можно оставить). Без SMTP сайт работает, а кнопка «отправить письмо» честно сообщает, что почта не настроена.
 
 ## Структура
 
