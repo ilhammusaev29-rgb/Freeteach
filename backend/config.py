@@ -88,4 +88,10 @@ SMTP_HOST = os.getenv("SMTP_HOST", "")
 SMTP_PORT = int(os.getenv("SMTP_PORT", "587"))
 SMTP_USER = os.getenv("SMTP_USER", "")
 SMTP_PASSWORD = os.getenv("SMTP_PASSWORD", "")
-SMTP_FROM = os.getenv("SMTP_FROM", "FreeTeach <noreply@freeteach.local>")
+if SMTP_HOST == "smtp.gmail.com":
+    # Google показывает пароль приложения группами через пробел — убираем пробелы
+    SMTP_PASSWORD = SMTP_PASSWORD.replace(" ", "")
+# Gmail всё равно подставляет адрес аккаунта — поэтому по умолчанию отправитель = SMTP_USER
+SMTP_FROM = os.getenv("SMTP_FROM", "") or (
+    f"FreeTeach <{SMTP_USER}>" if SMTP_USER else "FreeTeach <noreply@freeteach.local>"
+)

@@ -85,6 +85,7 @@ function NoteForm({ initial, onSave, onCancel, saving }) {
 function VerifyLine() {
   const { user, setUser } = useAuth()
   const [state, setState] = useState('idle') // idle · sending · sent · error
+  const [error, setError] = useState('')
 
   if (user.email_verified) return null
 
@@ -93,7 +94,8 @@ function VerifyLine() {
     try {
       setUser(await resendVerification())
       setState('sent')
-    } catch {
+    } catch (e) {
+      setError(e.message)
       setState('error')
     }
   }
@@ -106,8 +108,9 @@ function VerifyLine() {
         <>
           Почта не подтверждена ·{' '}
           <button type="button" onClick={resend} disabled={state === 'sending'} className="underline underline-offset-4 hover:text-slate-100">
-            {state === 'sending' ? 'отправляем…' : state === 'error' ? 'не вышло, ещё раз' : 'отправить письмо'}
+            {state === 'sending' ? 'отправляем…' : state === 'error' ? 'попробовать ещё раз' : 'отправить письмо'}
           </button>
+          {state === 'error' && error && <span className="block text-xs text-slate-400">{error}</span>}
         </>
       )}
     </p>

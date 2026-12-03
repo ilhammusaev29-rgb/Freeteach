@@ -13,17 +13,18 @@ import config
 log = logging.getLogger(__name__)
 
 
-def _smtp_configured() -> bool:
+def smtp_configured() -> bool:
     return bool(config.SMTP_HOST and config.SMTP_USER and config.SMTP_PASSWORD)
 
 
-def send_verification_email(to_email: str, token: str) -> None:
+def send_verification_email(to_email: str, token: str) -> bool:
+    """Отправляет письмо; True — SMTP-сервер принял письмо."""
     link = f"{config.FRONTEND_URL}/verify-email?token={token}"
 
-    if not _smtp_configured():
+    if not smtp_configured():
         log.warning("SMTP не настроен — ссылка для подтверждения %s: %s", to_email, link)
         print(f"[mailer] Письмо для {to_email} не отправлено (нет SMTP). Ссылка подтверждения: {link}")
-        return
+        return False
 
     msg = EmailMessage()
     msg["Subject"] = "Подтвердите email на FreeTeach"
@@ -45,3 +46,5 @@ def send_verification_email(to_email: str, token: str) -> None:
         # Письмо — не критичный путь регистрации: пользователь должен остаться зарегистрированным,
         # даже если почтовый сервер сейчас недоступен. Подробности — только в серверный лог.
         log.warning("Не удалось отправить письмо подтверждения на %s: %s", to_email, e)
+        return False
+    return True
