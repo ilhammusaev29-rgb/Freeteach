@@ -93,8 +93,8 @@ npm run dev
   `JWT_SECRET`, `COOKIE_SECURE` и `TRUST_PROXY` `render.yaml` выставляет сам.
 - **Почта (подтверждение email) — Brevo.** Бесплатный Render блокирует исходящий SMTP (порты 25/465/587),
   поэтому письма уходят через HTTP API [Brevo](https://www.brevo.com) (бесплатно, 300 писем/день): в Render задайте
-   (Brevo → SMTP & API → API keys) и  — адрес, подтверждённый в Brevo → Senders
-  (если не задан, берётся ). На хостингах с открытым SMTP можно вместо этого задать 
+  `BREVO_API_KEY` (Brevo → SMTP & API → API keys) и `MAIL_FROM_EMAIL` — адрес, подтверждённый в Brevo → Senders
+  (если не задан, берётся `SMTP_USER`). На хостингах с открытым SMTP можно вместо этого задать `SMTP_*`
   (например, Gmail с паролем приложения). Без почты сайт работает, а кнопка «отправить письмо» честно сообщает об этом.
 
 ## Структура
