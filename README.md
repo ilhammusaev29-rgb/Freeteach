@@ -82,7 +82,10 @@ npm run dev
 
 ## Деплой
 
-- **Фронтенд → Vercel.** Root directory: `frontend`, переменная `VITE_API_URL=https://<ваш-бэкенд>`. SPA-роутинг настроен в `vercel.json`.
+- **Фронтенд → Vercel.** Root directory: `frontend`. `vercel.json` проксирует `/api/*` на бэкенд
+  (`https://freeteach-api.onrender.com`) — так сессионная кука остаётся на домене фронта и не
+  блокируется браузерами как сторонняя. `VITE_API_URL` задавать не нужно; если адрес бэкенда другой —
+  поправьте его в `frontend/vercel.json`. SPA-роутинг настроен там же.
 - **Бэкенд → Render** (`render.yaml` в корне) **или Railway** (`backend/Procfile`). Задайте `GEMINI_API_KEY` и `ALLOWED_ORIGINS=https://<ваш-фронт>.vercel.app`.
 
 ## Структура
